@@ -1,2 +1,2 @@
 # jaga
-AI-powered Recipe &amp; Grocery Delivery Platform.
+AI-powered Recipe & Grocery Delivery Platform for Odisha built with React, Express, Supabase, and Google Gemini.
