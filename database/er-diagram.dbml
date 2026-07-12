@@ -1,0 +1,104 @@
+//////////////////////////////////////////////////////
+// JAGA ER DIAGRAM
+// PART 1
+// Users, Addresses, Categories, Brands, Products
+//////////////////////////////////////////////////////
+
+Table users {
+  id int [pk, increment]
+  full_name varchar
+  email varchar [unique]
+  phone varchar [unique]
+  password_hash varchar
+  profile_photo varchar
+  gender varchar
+  dob date
+  role varchar
+  status varchar
+  is_email_verified boolean
+  is_phone_verified boolean
+  last_login timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table addresses {
+  id int [pk, increment]
+  user_id int
+  address_type varchar
+  house_no varchar
+  street varchar
+  landmark varchar
+  city varchar
+  district varchar
+  state varchar
+  country varchar
+  pincode varchar
+  latitude decimal
+  longitude decimal
+  is_default boolean
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table categories {
+  id int [pk, increment]
+  name varchar
+  slug varchar
+  description text
+  image varchar
+  icon varchar
+  display_order int
+  is_active boolean
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table brands {
+  id int [pk, increment]
+  name varchar
+  logo varchar
+  description text
+  website varchar
+  is_active boolean
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table products {
+  id int [pk, increment]
+  category_id int
+  brand_id int
+  name varchar
+  slug varchar
+  description text
+  price decimal
+  discount_price decimal
+  discount_percentage decimal
+  stock_quantity int
+  unit varchar
+  weight varchar
+  images text
+  thumbnail varchar
+  rating decimal
+  review_count int
+  nutrition text
+  ingredients text
+  allergens text
+  is_veg boolean
+  is_featured boolean
+  is_trending boolean
+  is_available boolean
+  created_at timestamp
+  updated_at timestamp
+}
+
+//////////////////////////////////////////////////////
+// RELATIONSHIPS
+//////////////////////////////////////////////////////
+
+Ref: addresses.user_id > users.id
+
+Ref: products.category_id > categories.id
+
+Ref: products.brand_id > brands.id
